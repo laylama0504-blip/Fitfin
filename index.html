@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>fitfin — Personal Finance</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --text:#172033; --muted:#68758a; --border:#dde4ef; --income:#16a34a; --expense:#dc2626; --primary:#635bff; }
+    [data-theme="dark"] { --bg:#0b1120; --card:#151d2e; --text:#edf2ff; --muted:#9aa7bd; --border:#29344a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
+    .shell { max-width:1100px; margin:auto; padding:28px 18px 48px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg,#635bff,#8b5cf6); color:white; font-weight:800; }
+    h1 { font-size:24px; margin:0; }
+    button, input, select { font:inherit; }
+    .icon-btn { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; height:42px; padding:0 13px; cursor:pointer; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(25,35,70,.04); }
+    .label { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .amount { font-size:26px; font-weight:800; }
+    .income { color:var(--income); } .expense { color:var(--expense); }
+    .main { display:grid; grid-template-columns:380px 1fr; gap:16px; margin-top:16px; }
+    form { display:grid; gap:12px; }
+    label { color:var(--muted); font-size:13px; }
+    input, select { width:100%; margin-top:6px; height:44px; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; padding:0 11px; }
+    .primary { height:44px; border:0; border-radius:10px; background:var(--primary); color:white; font-weight:700; cursor:pointer; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .toolbar h2 { margin:0; font-size:18px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:12px; }
+    td { font-size:14px; }
+    .delete { border:0; background:transparent; color:var(--muted); cursor:pointer; }
+    .empty { color:var(--muted); text-align:center; padding:24px 8px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } .main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">F</div><h1>fitfin</h1></div>
+      <button class="icon-btn" id="themeBtn" type="button">🌙 Dark</button>
+    </header>
+
+    <section class="grid">
+      <div class="card"><div class="label">Total income</div><div class="amount income" id="income">0.00</div></div>
+      <div class="card"><div class="label">Total expenses</div><div class="amount expense" id="expense">0.00</div></div>
+      <div class="card"><div class="label">Balance</div><div class="amount" id="balance">0.00</div></div>
+    </section>
+
+    <section class="main">
+      <div class="card">
+        <div class="toolbar"><h2>Add transaction</h2></div>
+        <form id="form">
+          <label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
+          <label>Description<input id="description" required placeholder="e.g. Salary / Groceries" /></label>
+          <label>Amount<input id="amount" required type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
+          <label>Currency<select id="currency"><option value="HKD">HKD</option><option value="USD">USD</option><option value="RMB">RMB</option></select></label>
+          <button class="primary" type="submit">Add transaction</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="toolbar"><h2>Transactions</h2><button class="icon-btn" id="clearBtn" type="button">Clear all</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Description</th><th>Type</th><th>Amount</th><th>Date</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const symbols = { HKD: 'HK$', USD: 'US$', RMB: '¥' };
+    let transactions = JSON.parse(localStorage.getItem('fitfin.transactions') || '[]');
+    const $ = id => document.getElementById(id);
+
+    function format(amount, currency) { return `${symbols[currency]} ${Number(amount).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`; }
+
+    function render() {
+      let income = 0, expense = 0;
+      $('rows').innerHTML = '';
+      if (!transactions.length) $('rows').innerHTML = '<tr><td class="empty" colspan="5">No transactions yet</td></tr>';
+      transactions.slice().reverse().forEach(t => {
+        if (t.type === 'income') income += Number(t.amount); else expense += Number(t.amount);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${escapeHtml(t.description)}</td><td><span class="${t.type}">${t.type}</span></td><td>${format(t.amount, t.currency)}</td><td>${t.date}</td><td><button class="delete" data-id="${t.id}" title="Delete">✕</button></td>`;
+        $('rows').appendChild(tr);
+      });
+      $('income').textContent = format(income, 'HKD');
+      $('expense').textContent = format(expense, 'HKD');
+      const balance = income - expense;
+      $('balance').textContent = format(balance, 'HKD');
+      $('balance').style.color = balance >= 0 ? 'var(--income)' : 'var(--expense)';
+      localStorage.setItem('fitfin.transactions', JSON.stringify(transactions));
+    }
+
+    function escapeHtml(value) { const div = document.createElement('div'); div.textContent = value; return div.innerHTML; }
+
+    $('form').addEventListener('submit', event => {
+      event.preventDefault();
+      transactions.push({ id: crypto.randomUUID(), type: $('type').value, description: $('description').value.trim(), amount: $('amount').value, currency: $('currency').value, date: new Date().toLocaleDateString() });
+      event.target.reset();
+      render();
+    });
+
+    $('rows').addEventListener('click', event => {
+      if (!event.target.dataset.id) return;
+      transactions = transactions.filter(t => t.id !== event.target.dataset.id);
+      render();
+    });
+
+    $('clearBtn').addEventListener('click', () => { if (confirm('Clear all transactions?')) { transactions = []; render(); } });
+
+    const savedTheme = localStorage.getItem('fitfin.theme') || 'light';
+    document.documentElement.dataset.theme = savedTheme;
+    $('themeBtn').textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    $('themeBtn').addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('fitfin.theme', theme);
+      $('themeBtn').textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    render();
+  </script>
+</body>
+</html>
