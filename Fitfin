@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "Create fitfin website"
+git branch -M main
+git remote add origin https://github.com/你的帳號/fitfin.git
+git push -u origin main
