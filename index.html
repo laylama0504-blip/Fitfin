@@ -3,132 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#101827" />
   <title>fitfin — Personal Finance</title>
   <style>
-    :root { --bg:#f4f7fb; --card:#fff; --text:#172033; --muted:#68758a; --border:#dde4ef; --income:#16a34a; --expense:#dc2626; --primary:#635bff; }
-    [data-theme="dark"] { --bg:#0b1120; --card:#151d2e; --text:#edf2ff; --muted:#9aa7bd; --border:#29344a; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
-    .shell { max-width:1100px; margin:auto; padding:28px 18px 48px; }
-    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .logo { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg,#635bff,#8b5cf6); color:white; font-weight:800; }
-    h1 { font-size:24px; margin:0; }
-    button, input, select { font:inherit; }
-    .icon-btn { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; height:42px; padding:0 13px; cursor:pointer; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(25,35,70,.04); }
-    .label { color:var(--muted); font-size:13px; margin-bottom:8px; }
-    .amount { font-size:26px; font-weight:800; }
-    .income { color:var(--income); } .expense { color:var(--expense); }
-    .main { display:grid; grid-template-columns:380px 1fr; gap:16px; margin-top:16px; }
-    form { display:grid; gap:12px; }
-    label { color:var(--muted); font-size:13px; }
-    input, select { width:100%; margin-top:6px; height:44px; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; padding:0 11px; }
-    .primary { height:44px; border:0; border-radius:10px; background:var(--primary); color:white; font-weight:700; cursor:pointer; }
-    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-    .toolbar h2 { margin:0; font-size:18px; }
-    .table-wrap { overflow:auto; }
-    table { width:100%; border-collapse:collapse; }
-    th, td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-size:12px; }
-    td { font-size:14px; }
-    .delete { border:0; background:transparent; color:var(--muted); cursor:pointer; }
-    .empty { color:var(--muted); text-align:center; padding:24px 8px; }
-    @media (max-width:760px) { .grid { grid-template-columns:1fr; } .main { grid-template-columns:1fr; } }
+    :root{--bg:#f4f6fb;--card:#fff;--text:#182236;--muted:#758198;--border:#e4e9f1;--primary:#665cf6;--green:#139a68;--red:#e45b69;--purple:#8e78f5;--shadow:0 12px 32px rgba(31,43,76,.055)}
+    [data-theme="dark"]{--bg:#0e1421;--card:#171f2e;--text:#edf2fc;--muted:#9aa7bc;--border:#2a3548;--primary:#9b91ff;--green:#4bd39c;--red:#ff7f8a;--purple:#b7aaff;--shadow:0 12px 32px rgba(0,0,0,.14)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Microsoft JhengHei",sans-serif;transition:background .2s,color .2s}.shell{max-width:1180px;margin:auto;padding:28px 20px 56px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#635bff,#ad78f4);color:#fff;font-size:21px;font-weight:850}h1{font-size:23px;margin:0;letter-spacing:-.5px}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}.head-actions{display:flex;gap:9px;align-items:center}
+    button,input,select{font:inherit}.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:11px;min-height:40px;padding:0 13px;cursor:pointer}.btn:hover{border-color:var(--primary)}.primary{background:var(--primary);color:white;border:0;border-radius:11px;min-height:44px;padding:0 15px;font-weight:700;cursor:pointer}.primary:hover{filter:brightness(1.05)}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}.topline h2{margin:0;font-size:18px}.month-picker{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.month-picker input{width:auto;margin:0;height:39px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.summary-card{position:relative;overflow:hidden}.summary-card:after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;right:-25px;top:-25px;background:var(--tint,#f0efff);opacity:.85}.summary-card.income-card{--tint:#e7f8f0}.summary-card.expense-card{--tint:#fff0f1}.summary-card.balance-card{--tint:#efedff}[data-theme="dark"] .summary-card:after{opacity:.13}.label{position:relative;z-index:1;color:var(--muted);font-size:13px}.summary-number{position:relative;z-index:1;font-size:24px;line-height:1.35;font-weight:800;margin-top:8px;overflow-wrap:anywhere}.currency-line{font-size:15px;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}
+    .content-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;margin-top:15px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card-title h2{font-size:16px;margin:0}.card-title small{color:var(--muted)}.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{display:block;color:var(--muted);font-size:12px}label.full{grid-column:1/-1}input,select{display:block;width:100%;height:42px;margin-top:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:0 11px;outline:none}input:focus,select:focus{border-color:var(--primary)}.form-footer{display:flex;gap:10px;align-items:end;margin-top:12px}.form-footer label{flex:1}.form-footer button{white-space:nowrap}
+    .budget-row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:10px 0 8px;font-size:13px}.progress{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--border)}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#645df5,#9b72ef);border-radius:99px;transition:width .25s}.budget-note{font-size:12px;color:var(--muted);margin-top:9px}.budget-input{display:flex;gap:9px;margin-top:13px}.budget-input input{margin:0;flex:1}.budget-input button{min-height:42px}
+    .chart-controls{display:flex;align-items:center;gap:8px}.chart-controls select{width:auto;min-width:100px;height:35px;margin:0}.chart-wrap{min-height:210px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(125px,.7fr);gap:12px;align-items:center}.chart-wrap canvas{width:100%;height:205px}.legend{display:grid;gap:10px}.legend-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:7px;font-size:12px}.dot{width:9px;height:9px;border-radius:50%}.legend-name{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend-value{font-weight:650}
+    .transactions{margin-top:15px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.toolbar h2{font-size:16px;margin:0}.filters{display:flex;gap:8px}.filters select{margin:0;width:auto;height:36px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border)}th{font-size:11px;color:var(--muted);font-weight:600}td{font-size:13px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:var(--bg);font-size:11px;color:var(--muted)}.delete{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:17px}.delete:hover{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:30px 8px}.notice{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+    @media(max-width:800px){.content-grid{grid-template-columns:1fr}.cards{gap:10px}.card{padding:16px}.summary-number{font-size:20px}}
+    @media(max-width:560px){.shell{padding:19px 13px 38px}.subtitle{display:none}.cards{grid-template-columns:1fr}.summary-card{padding:14px 16px}.summary-number{font-size:21px}.topline{align-items:flex-start;flex-direction:column}.input-grid{grid-template-columns:1fr}.label.full{grid-column:auto}.form-footer{align-items:stretch;flex-direction:column}.form-footer button{min-height:42px}.chart-wrap{grid-template-columns:1fr}.chart-wrap canvas{height:180px}.legend{grid-template-columns:1fr 1fr}.head-actions{gap:6px}.btn{padding:0 10px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.filters select{flex:1}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <div class="brand"><div class="logo">F</div><h1>fitfin</h1></div>
-      <button class="icon-btn" id="themeBtn" type="button">🌙 Dark</button>
-    </header>
+<main class="shell">
+  <header>
+    <div class="brand"><div class="logo">f</div><div><h1>fitfin</h1><div class="subtitle">Your money, made clearer.</div></div></div>
+    <div class="head-actions"><button class="btn" id="exportBtn" type="button">↓ Export CSV</button><button class="btn" id="themeBtn" type="button">🌙 Dark</button></div>
+  </header>
 
-    <section class="grid">
-      <div class="card"><div class="label">Total income</div><div class="amount income" id="income">0.00</div></div>
-      <div class="card"><div class="label">Total expenses</div><div class="amount expense" id="expense">0.00</div></div>
-      <div class="card"><div class="label">Balance</div><div class="amount" id="balance">0.00</div></div>
-    </section>
+  <div class="topline"><h2>Monthly overview</h2><label class="month-picker">Month <input id="month" type="month" /></label></div>
+  <section class="cards">
+    <div class="card summary-card income-card"><div class="label">Income this month</div><div class="summary-number green" id="incomeSummary">—</div></div>
+    <div class="card summary-card expense-card"><div class="label">Expenses this month</div><div class="summary-number red" id="expenseSummary">—</div></div>
+    <div class="card summary-card balance-card"><div class="label">Net this month</div><div class="summary-number" id="balanceSummary">—</div></div>
+  </section>
 
-    <section class="main">
-      <div class="card">
-        <div class="toolbar"><h2>Add transaction</h2></div>
-        <form id="form">
-          <label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
-          <label>Description<input id="description" required placeholder="e.g. Salary / Groceries" /></label>
-          <label>Amount<input id="amount" required type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
-          <label>Currency<select id="currency"><option value="HKD">HKD</option><option value="USD">USD</option><option value="RMB">RMB</option></select></label>
-          <button class="primary" type="submit">Add transaction</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <div class="toolbar"><h2>Transactions</h2><button class="icon-btn" id="clearBtn" type="button">Clear all</button></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Description</th><th>Type</th><th>Amount</th><th>Date</th><th></th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
+  <section class="content-grid">
+    <div class="card">
+      <div class="card-title"><h2>Add transaction</h2><small>Saved in this browser</small></div>
+      <form id="form">
+        <div class="input-grid">
+          <label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          <label>Category<select id="category"></select></label>
+          <label class="full">Description<input id="description" maxlength="80" required placeholder="e.g. Groceries, salary" /></label>
         </div>
-      </div>
-    </section>
-  </main>
+        <div class="form-footer">
+          <label>Amount<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" /></label>
+          <label>Currency<select id="currency"><option value="HKD">HKD</option><option value="USD">USD</option><option value="RMB">RMB</option></select></label>
+          <button class="primary" type="submit">＋ Add</button>
+        </div>
+      </form>
+      <p class="notice">Transactions stay in this browser only. Totals are shown separately by currency; no exchange-rate conversion is applied.</p>
+    </div>
 
-  <script>
-    const symbols = { HKD: 'HK$', USD: 'US$', RMB: '¥' };
-    let transactions = JSON.parse(localStorage.getItem('fitfin.transactions') || '[]');
-    const $ = id => document.getElementById(id);
+    <div class="card">
+      <div class="card-title"><h2>Monthly budget</h2><small id="budgetPeriod"></small></div>
+      <div class="budget-row"><span id="budgetSpent">Spent —</span><strong id="budgetTotal">Budget not set</strong></div>
+      <div class="progress"><span id="budgetProgress"></span></div>
+      <div class="budget-note" id="budgetNote">Set an overall monthly spending limit for a currency.</div>
+      <form class="budget-input" id="budgetForm"><input id="budgetAmount" type="number" min="0" step="0.01" placeholder="Monthly limit" aria-label="Monthly budget limit" /><select id="budgetCurrency" aria-label="Budget currency"><option>HKD</option><option>USD</option><option>RMB</option></select><button class="btn" type="submit">Save budget</button></form>
+    </div>
 
-    function format(amount, currency) { return `${symbols[currency]} ${Number(amount).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`; }
+    <div class="card">
+      <div class="card-title"><h2>Spending by category</h2><div class="chart-controls"><select id="chartCurrency" aria-label="Chart currency"><option>HKD</option><option>USD</option><option>RMB</option></select></div></div>
+      <div class="chart-wrap"><canvas id="chart" aria-label="Expenses by category chart"></canvas><div class="legend" id="legend"></div></div>
+    </div>
 
-    function render() {
-      let income = 0, expense = 0;
-      $('rows').innerHTML = '';
-      if (!transactions.length) $('rows').innerHTML = '<tr><td class="empty" colspan="5">No transactions yet</td></tr>';
-      transactions.slice().reverse().forEach(t => {
-        if (t.type === 'income') income += Number(t.amount); else expense += Number(t.amount);
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${escapeHtml(t.description)}</td><td><span class="${t.type}">${t.type}</span></td><td>${format(t.amount, t.currency)}</td><td>${t.date}</td><td><button class="delete" data-id="${t.id}" title="Delete">✕</button></td>`;
-        $('rows').appendChild(tr);
-      });
-      $('income').textContent = format(income, 'HKD');
-      $('expense').textContent = format(expense, 'HKD');
-      const balance = income - expense;
-      $('balance').textContent = format(balance, 'HKD');
-      $('balance').style.color = balance >= 0 ? 'var(--income)' : 'var(--expense)';
-      localStorage.setItem('fitfin.transactions', JSON.stringify(transactions));
-    }
+    <div class="card">
+      <div class="card-title"><h2>Currency breakdown</h2><small>Selected month</small></div>
+      <div class="table-wrap"><table><thead><tr><th>Currency</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead><tbody id="currencyRows"></tbody></table></div>
+    </div>
+  </section>
 
-    function escapeHtml(value) { const div = document.createElement('div'); div.textContent = value; return div.innerHTML; }
-
-    $('form').addEventListener('submit', event => {
-      event.preventDefault();
-      transactions.push({ id: crypto.randomUUID(), type: $('type').value, description: $('description').value.trim(), amount: $('amount').value, currency: $('currency').value, date: new Date().toLocaleDateString() });
-      event.target.reset();
-      render();
-    });
-
-    $('rows').addEventListener('click', event => {
-      if (!event.target.dataset.id) return;
-      transactions = transactions.filter(t => t.id !== event.target.dataset.id);
-      render();
-    });
-
-    $('clearBtn').addEventListener('click', () => { if (confirm('Clear all transactions?')) { transactions = []; render(); } });
-
-    const savedTheme = localStorage.getItem('fitfin.theme') || 'light';
-    document.documentElement.dataset.theme = savedTheme;
-    $('themeBtn').textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
-    $('themeBtn').addEventListener('click', () => {
-      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem('fitfin.theme', theme);
-      $('themeBtn').textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
-    });
-
-    render();
-  </script>
+  <section class="card transactions">
+    <div class="toolbar"><h2>Transactions</h2><div class="filters"><select id="typeFilter" aria-label="Filter by transaction type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select><select id="currencyFilter" aria-label="Filter by currency"><option value="all">All currencies</option><option>HKD</option><option>USD</option><option>RMB</option></select></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <div class="footer">fitfin · Personal finance dashboard</div>
+</main>
+<script>
+  const currencies=['HKD','USD','RMB'];
+  const symbols={HKD:'HK$',USD:'US$',RMB:'¥'};
+  const categories={expense:['Food','Transport','Housing','Shopping','Bills','Health','Entertainment','Other'],income:['Salary','Business','Investment','Gift','Other']};
+  const colors=['#685cf6','#28a879','#f2a94a','#e45b69','#438bd1','#a45fc2','#36a8ac','#8793a7'];
+  const $=id=>document.getElementById(id);
+  function readJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+  let transactions=readJSON('fitfin.transactions',[]).map(t=>({...t,currency:currencies.includes(t.currency)?t.currency:'HKD',category:t.category||((t.type==='income')?'Other':'Other')}));
+  let budgets=readJSON('fitfin.budgets',{});
+  const today=new Date();
+  $('month').value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+  const monthKey=()=> $('month').value || `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+  function transactionMonth(t){if(t.dateISO)return t.dateISO.slice(0,7);if(typeof t.date==='string'&&/^\d{4}-\d{2}/.test(t.date))return t.date.slice(0,7);const d=new Date(t.date);return Number.isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+  function fmt(value,currency){return `${symbols[currency]} ${Number(value||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`}
+  function escaped(s){const d=document.createElement('span');d.textContent=s??'';return d.innerHTML}
+  function monthly(){return transactions.filter(t=>transactionMonth(t)===monthKey())}
+  function totalsFor(list,currency){let income=0,expense=0;list.filter(t=>t.currency===currency).forEach(t=>{if(t.type==='income')income+=Number(t.amount)||0;else expense+=Number(t.amount)||0});return{income,expense,net:income-expense}}
+  function renderSummary(){const list=monthly();$('incomeSummary').innerHTML='';$('expenseSummary').innerHTML='';$('balanceSummary').innerHTML='';let found=false;currencies.forEach(c=>{const x=totalsFor(list,c);if(x.income||x.expense)found=true;const add=(el,val,cls)=>{const line=document.createElement('div');line.className=`currency-line ${cls||''}`;line.textContent=fmt(val,c);el.appendChild(line)};add($('incomeSummary'),x.income);add($('expenseSummary'),x.expense);add($('balanceSummary'),x.net,x.net>=0?'green':'red')});if(!found){$('incomeSummary').textContent='No transactions';$('expenseSummary').textContent='No transactions';$('balanceSummary').textContent='No transactions'}
+    $('currencyRows').innerHTML=currencies.map(c=>{const x=totalsFor(list,c);return `<tr><td><strong>${c}</strong></td><td class="green">${fmt(x.income,c)}</td><td class="red">${fmt(x.expense,c)}</td><td class="${x.net>=0?'green':'red'}">${fmt(x.net,c)}</td></tr>`}).join('')}
+  function renderBudget(){const c=$('budgetCurrency').value, key=`${monthKey()}|${c}`, limit=Number(budgets[key])||0, spent=totalsFor(monthly(),c).expense; $('budgetPeriod').textContent=`${monthKey()} · ${c}`;$('budgetSpent').textContent=`Spent ${fmt(spent,c)}`;$('budgetTotal').textContent=limit?`Limit ${fmt(limit,c)}`:'Budget not set';const pct=limit?Math.min(spent/limit*100,100):0;$('budgetProgress').style.width=`${pct}%`;$('budgetProgress').style.background=spent>limit?'var(--red)':'linear-gradient(90deg,#645df5,#9b72ef)';$('budgetNote').textContent=limit?(spent>limit?`Over budget by ${fmt(spent-limit,c)}.`:`${fmt(Math.max(0,limit-spent),c)} remaining (${Math.round(pct)}% used).`):'Set an overall monthly spending limit for a currency.';$('budgetAmount').value=limit||''}
+  function renderChart(){const c=$('chartCurrency').value,list=monthly().filter(t=>t.type==='expense'&&t.currency===c),groups={};list.forEach(t=>groups[t.category||'Other']=(groups[t.category||'Other']||0)+(Number(t.amount)||0));const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);const canvas=$('chart'),ctx=canvas.getContext('2d');const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);ctx.scale(dpr,dpr);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);const total=entries.reduce((s,e)=>s+e[1],0);const cx=w/2,cy=h/2,r=Math.min(w,h)*.38,inner=r*.62;if(!total){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.arc(cx,cy,inner,0,Math.PI*2,true);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--border');ctx.fill('evenodd');ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('No spending',cx,cy+4);$('legend').innerHTML='<div class="muted">No expense records</div>';return}let start=-Math.PI/2;entries.forEach(([name,val],i)=>{const end=start+val/total*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,start,end);ctx.arc(cx,cy,inner,end,start,true);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();start=end});ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text');ctx.font='700 13px system-ui';ctx.textAlign='center';ctx.fillText(fmt(total,c),cx,cy+4);$('legend').innerHTML=entries.slice(0,8).map(([name,val],i)=>`<div class="legend-row"><i class="dot" style="background:${colors[i%colors.length]}"></i><span class="legend-name">${escaped(name)}</span><strong class="legend-value">${fmt(val,c)}</strong></div>`).join('')}
+  function renderTransactions(){const type=$('typeFilter').value,currency=$('currencyFilter').value;const rows=monthly().filter(t=>(type==='all'||t.type===type)&&(currency==='all'||t.currency===currency)).slice().sort((a,b)=>(b.dateISO||'').localeCompare(a.dateISO||''));$('rows').innerHTML=rows.length?rows.map(t=>`<tr><td>${escaped(t.description)}</td><td><span class="pill">${escaped(t.category||'Other')}</span></td><td class="${t.type==='income'?'green':'red'}">${t.type==='income'?'Income':'Expense'}</td><td>${fmt(t.amount,t.currency)}</td><td>${escaped(t.dateISO||t.date||'')}</td><td><button class="delete" type="button" data-id="${escaped(t.id)}" aria-label="Delete transaction">×</button></td></tr>`).join(''):'<tr><td class="empty" colspan="6">No transactions for this month. Add one above to get started.</td></tr>'}
+  function render(){localStorage.setItem('fitfin.transactions',JSON.stringify(transactions));localStorage.setItem('fitfin.budgets',JSON.stringify(budgets));renderSummary();renderBudget();renderChart();renderTransactions()}
+  function setCategories(){const old=$('category').value;const items=categories[$('type').value];$('category').innerHTML=items.map(x=>`<option>${x}</option>`).join('');if(items.includes(old))$('category').value=old}
+  $('type').addEventListener('change',setCategories);setCategories();
+  $('form').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;const now=new Date();transactions.push({id:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`,type:$('type').value,category:$('category').value,description:$('description').value.trim(),amount,currency:$('currency').value,dateISO:now.toISOString().slice(0,10)});e.target.reset();setCategories();$('currency').value=$('budgetCurrency').value;render()});
+  $('rows').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;if(confirm('Delete this transaction?')){transactions=transactions.filter(t=>String(t.id)!==id);render()}});
+  $('budgetForm').addEventListener('submit',e=>{e.preventDefault();const value=Number($('budgetAmount').value),key=`${monthKey()}|${$('budgetCurrency').value}`;if(value>0)budgets[key]=value;else delete budgets[key];render()});
+  ['month','budgetCurrency','chartCurrency','typeFilter','currencyFilter'].forEach(id=>$(id).addEventListener('change',render));
+  $('exportBtn').addEventListener('click',()=>{const rows=[['Date','Type','Category','Description','Amount','Currency'],...transactions.map(t=>[t.dateISO||t.date||'',t.type,t.category||'Other',t.description,t.amount,t.currency])];const csv=rows.map(row=>row.map(v=>`"${String(v??'').replaceAll('"','""')}"`).join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitfin-transactions.csv';a.click();URL.revokeObjectURL(url)});
+  const theme=localStorage.getItem('fitfin.theme')||'light';document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀️ Light':'🌙 Dark';$('themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('fitfin.theme',next);$('themeBtn').textContent=next==='dark'?'☀️ Light':'🌙 Dark';renderChart()});
+  window.addEventListener('resize',renderChart);render();
+</script>
 </body>
 </html>
